@@ -13,7 +13,7 @@ function Hero() {
       id="home"
       className="relative bg-white overflow-hidden"
     >
-      <div className="container min-h-[calc(100vh-76px)] grid grid-cols-1 lg:grid-cols-2 items-center gap-12 lg:gap-16 py-16 lg:py-20">
+      <div className="container min-h-[calc(100vh-76px)] grid grid-cols-1 lg:grid-cols-2 items-center gap-12 lg:gap-16 pt-10 lg:pt-12 pb-16 lg:pb-20">
 
         {/* LEFT CONTENT */}
 
@@ -26,7 +26,6 @@ function Hero() {
           <h1 className="text-[46px] sm:text-[58px] lg:text-[66px] font-bold leading-[1.12] tracking-[-3px] text-[#171717]">
             Find your
             <br />
-
             perfect
 
             <span className="block text-[#86868b]">
@@ -113,7 +112,8 @@ function Hero() {
           <div className="relative overflow-hidden rounded-[22px] bg-[#f5f5f7]">
 
             <img
-src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=1200&auto=format&fit=crop&q=90"              alt="Premium laptop product showcase"
+              src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=1200&auto=format&fit=crop&q=90"
+              alt="Premium laptop product showcase"
               className="w-full aspect-[5/4] object-cover"
             />
 
