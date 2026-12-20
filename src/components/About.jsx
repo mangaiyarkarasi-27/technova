@@ -33,16 +33,12 @@ const highlights = [
 function About() {
   const handleImageError = (event) => {
     event.currentTarget.onerror = null
-
     event.currentTarget.src =
       'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=1600&auto=format&fit=crop&q=85'
   }
 
   return (
-    <section
-      id="about"
-      className="section section-light"
-    >
+    <section id="about" className="section section-light">
       <div className="container">
 
         {/* INTRODUCTION */}
@@ -50,7 +46,6 @@ function About() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 items-start">
 
           <div>
-
             <span className="section-label">
               ABOUT TECHNOVA
             </span>
@@ -61,11 +56,9 @@ function About() {
                 A better experience.
               </span>
             </h2>
-
           </div>
 
           <div className="lg:pt-9">
-
             <p className="text-base sm:text-lg leading-8 text-[#6e6e73]">
               At TECHNOVA, we believe choosing the right
               technology should feel simple, informed and
@@ -86,14 +79,13 @@ function About() {
               Connect with TECHNOVA
               <ArrowUpRight size={17} />
             </a>
-
           </div>
 
         </div>
 
         {/* BRAND VISUAL */}
 
-        <div className="relative mt-14 sm:mt-16 lg:mt-20 overflow-hidden rounded-2xl bg-[#e8e8ea]">
+        <div className="relative mt-14 sm:mt-16 lg:mt-20 overflow-hidden rounded-2xl bg-[#171717]">
 
           <img
             src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=1600&auto=format&fit=crop&q=85"
@@ -101,22 +93,34 @@ function About() {
             loading="eager"
             decoding="async"
             onError={handleImageError}
-            className="block w-full h-[260px] sm:h-[360px] lg:h-[440px] object-cover object-center"
+            className="block w-full h-[340px] sm:h-[400px] lg:h-[440px] object-cover object-center"
           />
 
-          {/* IMAGE OVERLAY */}
+          {/* STRONGER OVERLAY FOR TEXT CONTRAST */}
 
-          <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/20 to-transparent pointer-events-none" />
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background:
+                'linear-gradient(90deg, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.42) 48%, rgba(0,0,0,0.05) 100%)'
+            }}
+          />
 
           {/* IMAGE CONTENT */}
 
-          <div className="absolute left-6 sm:left-12 lg:left-16 bottom-8 sm:bottom-12 max-w-[420px] pointer-events-none">
+          <div className="absolute z-10 left-6 right-6 sm:left-12 sm:right-auto lg:left-16 bottom-8 sm:bottom-12 max-w-[360px]">
 
-            <p className="text-[10px] sm:text-xs font-semibold tracking-[3px] uppercase text-white/80 mb-4">
+            <p
+              className="text-[10px] sm:text-xs font-semibold tracking-[3px] uppercase mb-4"
+              style={{ color: '#ffffff' }}
+            >
               THE TECHNOVA APPROACH
             </p>
 
-            <h3 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight text-white">
+            <h3
+              className="text-[27px] sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.15]"
+              style={{ color: '#ffffff' }}
+            >
               Technology that works for you.
             </h3>
 
@@ -129,7 +133,6 @@ function About() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12 mt-14 sm:mt-16 lg:mt-20">
 
           {highlights.map((item) => {
-
             const Icon = item.icon
 
             return (
@@ -137,9 +140,7 @@ function About() {
                 key={item.number}
                 className="border-t border-[#d2d2d7] pt-6"
               >
-
                 <div className="flex items-center justify-between">
-
                   <span className="text-xs font-semibold tracking-[2px] text-[#a1a1a6]">
                     {item.number}
                   </span>
@@ -149,7 +150,6 @@ function About() {
                     strokeWidth={1.5}
                     className="text-[#171717]"
                   />
-
                 </div>
 
                 <h3 className="mt-7 text-xl font-bold text-[#171717]">
@@ -159,10 +159,8 @@ function About() {
                 <p className="mt-3 text-sm leading-7 text-[#6e6e73]">
                   {item.description}
                 </p>
-
               </article>
             )
-
           })}
 
         </div>
