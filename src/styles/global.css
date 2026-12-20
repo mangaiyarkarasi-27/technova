@@ -1,0 +1,518 @@
+
+/* ==========================================
+   TECHNOVA - PREMIUM DESIGN SYSTEM
+   Apple Inspired Dark / Light Theme
+========================================== */
+
+/* ==========================================
+   1. LIGHT THEME - DEFAULT
+========================================== */
+
+:root {
+  color-scheme: light;
+
+  /* COLORS */
+
+  --color-white: #ffffff;
+  --color-background: #f5f5f7;
+  --color-surface: #fafafa;
+  --color-graphite: #171717;
+  --color-secondary: #6e6e73;
+  --color-muted: #86868b;
+  --color-silver: #d2d2d7;
+  --color-border: #e5e5e7;
+  --color-accent: #2463eb;
+
+  --color-navbar: rgba(255, 255, 255, 0.95);
+  --color-input: #fafafa;
+  --color-footer: #171717;
+
+  /* TYPOGRAPHY */
+
+  --font-heading: 'Manrope', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+
+  /* LAYOUT */
+
+  --container-width: 1240px;
+  --section-padding: 104px;
+
+  /* EFFECTS */
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+
+  --transition: 0.3s ease;
+}
+
+/* ==========================================
+   2. DARK THEME
+========================================== */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-white: #171717;
+  --color-background: #111111;
+  --color-surface: #1c1c1e;
+  --color-graphite: #f5f5f7;
+  --color-secondary: #b0b0b5;
+  --color-muted: #929299;
+  --color-silver: #45454a;
+  --color-border: #303034;
+  --color-accent: #78a9ff;
+
+  --color-navbar: rgba(17, 17, 17, 0.95);
+  --color-input: #202023;
+  --color-footer: #0d0d0d;
+}
+
+/* ==========================================
+   3. GLOBAL BASE
+========================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  margin: 0;
+
+  font-family: var(--font-body);
+
+  background: var(--color-white);
+  color: var(--color-graphite);
+
+  line-height: 1.6;
+
+  transition:
+    background-color var(--transition),
+    color var(--transition);
+}
+
+body,
+button,
+input,
+textarea,
+select {
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+}
+
+button,
+a,
+input,
+textarea,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* ==========================================
+   4. CONTAINER & SECTIONS
+========================================== */
+
+.container {
+  width: min(100% - 64px, var(--container-width));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: var(--section-padding);
+}
+
+.section-light {
+  background: var(--color-background);
+}
+
+.section-white {
+  background: var(--color-white);
+}
+
+/* ==========================================
+   5. SECTION HEADINGS
+========================================== */
+
+.section-label {
+  display: inline-block;
+
+  margin-bottom: 18px;
+
+  color: var(--color-secondary);
+
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.section-title {
+  font-size: clamp(34px, 4vw, 54px);
+  color: var(--color-graphite);
+}
+
+.section-description {
+  max-width: 600px;
+
+  margin-top: 18px;
+
+  color: var(--color-secondary);
+
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* ==========================================
+   6. BUTTONS
+========================================== */
+
+.btn {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  min-height: 48px;
+  padding: 0 22px;
+
+  border: 1px solid transparent;
+  border-radius: 30px;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  transition:
+    background-color var(--transition),
+    color var(--transition),
+    border-color var(--transition),
+    transform var(--transition);
+}
+
+.btn-primary {
+  background: #171717;
+  color: #ffffff;
+}
+
+:root[data-theme="dark"] .btn-primary {
+  background: #f5f5f7;
+  color: #171717;
+}
+
+.btn-primary:hover {
+  background: #333333;
+  transform: translateY(-2px);
+}
+
+:root[data-theme="dark"] .btn-primary:hover {
+  background: #dcdce0;
+}
+
+.btn-outline {
+  background: transparent;
+
+  border-color: var(--color-silver);
+  color: var(--color-graphite);
+}
+
+.btn-outline:hover {
+  background: var(--color-background);
+  border-color: var(--color-graphite);
+}
+
+/* ==========================================
+   7. PRODUCT CARDS
+========================================== */
+
+.product-card {
+  background: var(--color-white);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+
+  overflow: hidden;
+
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    transform var(--transition),
+    box-shadow var(--transition);
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06);
+}
+
+:root[data-theme="dark"] .product-card:hover {
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+.product-image {
+  width: 100%;
+  height: 260px;
+
+  object-fit: contain;
+  padding: 24px;
+
+  background: var(--color-background);
+}
+
+/* ==========================================
+   8. DARK MODE - EXISTING TAILWIND COLORS
+========================================== */
+
+/* WHITE BACKGROUNDS */
+
+:root[data-theme="dark"] [class~="bg-white"],
+:root[data-theme="dark"] [class~="bg-[#ffffff]"] {
+  background-color: #171717 !important;
+}
+
+:root[data-theme="dark"] [class~="bg-[#fafafa]"] {
+  background-color: #1c1c1e !important;
+}
+
+:root[data-theme="dark"] [class~="bg-[#f5f5f7]"] {
+  background-color: #111111 !important;
+}
+
+:root[data-theme="dark"] [class~="bg-[#f8f8f8]"] {
+  background-color: #1c1c1e !important;
+}
+
+:root[data-theme="dark"] [class~="bg-[#e8e8ea]"] {
+  background-color: #242428 !important;
+}
+
+/* DARK TEXT COLORS */
+
+:root[data-theme="dark"] [class~="text-[#171717]"],
+:root[data-theme="dark"] [class~="text-black"] {
+  color: #f5f5f7 !important;
+}
+
+:root[data-theme="dark"] [class~="text-[#55555a]"],
+:root[data-theme="dark"] [class~="text-[#444448]"] {
+  color: #c2c2c8 !important;
+}
+
+:root[data-theme="dark"] [class~="text-[#6e6e73]"] {
+  color: #b0b0b5 !important;
+}
+
+:root[data-theme="dark"] [class~="text-[#86868b]"],
+:root[data-theme="dark"] [class~="text-[#a1a1a6]"] {
+  color: #929299 !important;
+}
+
+/* BORDERS */
+
+:root[data-theme="dark"] [class~="border-[#e5e5e7]"],
+:root[data-theme="dark"] [class~="border-[#d2d2d7]"],
+:root[data-theme="dark"] [class~="border-[#f0f0f2]"] {
+  border-color: #303034 !important;
+}
+
+/* ==========================================
+   9. ABOUT & SERVICE SECTIONS
+========================================== */
+
+:root[data-theme="dark"] .section-light,
+:root[data-theme="dark"] .section-white {
+  background-color: var(--color-background);
+}
+
+:root[data-theme="dark"] .section-label {
+  color: var(--color-muted);
+}
+
+:root[data-theme="dark"] .section-title {
+  color: var(--color-graphite);
+}
+
+:root[data-theme="dark"] .section-description {
+  color: var(--color-secondary);
+}
+
+/* ==========================================
+   10. CONTACT FORM
+========================================== */
+
+input,
+textarea,
+select {
+  color: var(--color-graphite);
+  background-color: var(--color-input);
+
+  border-color: var(--color-border);
+
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    color var(--transition);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--color-muted);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--color-accent);
+}
+
+/* ==========================================
+   11. FOOTER
+========================================== */
+
+footer {
+  transition: background-color var(--transition);
+}
+
+/* ==========================================
+   12. ANIMATIONS
+========================================== */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.7s ease both;
+}
+
+/* ==========================================
+   13. FOCUS ACCESSIBILITY
+========================================== */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+/* ==========================================
+   14. SCROLLBAR
+========================================== */
+
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-silver);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-muted);
+}
+
+/* ==========================================
+   15. RESPONSIVE
+========================================== */
+
+@media (max-width: 768px) {
+
+  :root {
+    --section-padding: 68px;
+  }
+
+  .container {
+    width: min(100% - 36px, var(--container-width));
+  }
+
+  .section-description {
+    font-size: 14px;
+  }
+
+}
+
+/* ==========================================
+   16. REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+}
+/* TECHNOVA BRAND - DARK MODE FIX */
+
+:root[data-theme="dark"] .brand-name {
+  color: #ffffff !important;
+}
+
+:root[data-theme="light"] .brand-name {
+  color: #171717 !important;
+}
+
+/* FOOTER THEME CONTRAST FIX */
+
+:root[data-theme="dark"] footer {
+  color: #ffffff !important;
+  background-color: #202023 !important;
+}
+
+:root[data-theme="dark"] footer h3,
+:root[data-theme="dark"] footer p,
+:root[data-theme="dark"] footer a,
+:root[data-theme="dark"] footer span {
+  color: inherit;
+}
+
+:root[data-theme="dark"] footer > div > div:first-child a span:first-child {
+  color: #171717 !important;
+  background-color: #ffffff !important;
+}
+
+:root[data-theme="dark"] footer > div > div:first-child a span:last-child {
+  color: #ffffff !important;
+}
