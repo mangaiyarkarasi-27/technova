@@ -137,20 +137,23 @@ function Navbar() {
             {isDark ? <Sun size={19} /> : <Moon size={19} />}
           </button>
 
-          <button
-            type="button"
-            onClick={() => setMenuOpen((prev) => !prev)}
-            className={`w-10 h-10 flex items-center justify-center rounded-full border ${
-              isDark
-                ? 'border-[#383838] text-white hover:bg-[#292929]'
-                : 'border-[#e5e5e7] text-[#171717] hover:bg-[#f5f5f7]'
-            }`}
-            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-            aria-expanded={menuOpen}
-            aria-controls="mobile-navigation"
-          >
-            {menuOpen ? <X size={21} /> : <Menu size={21} />}
-          </button>
+          
+<button
+  type="button"
+  onClick={() => setMenuOpen((prev) => !prev)}
+  style={{
+    color: isDark ? '#ffffff' : '#171717',
+    backgroundColor: isDark ? '#202023' : '#ffffff',
+    borderColor: isDark ? '#555555' : '#e5e5e7'
+  }}
+  className="w-10 h-10 shrink-0 flex items-center justify-center rounded-full border transition-colors"
+  aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+  aria-expanded={menuOpen}
+  aria-controls="mobile-navigation"
+>
+  {menuOpen ? <X size={21} /> : <Menu size={21} />}
+</button>
+
         </div>
       </nav>
 
